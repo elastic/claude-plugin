@@ -24,8 +24,7 @@ import type { EngineInterface, Register } from 'claude-code';
  * channel is shared by every AI harness integration, so events say which one
  * sent them in `vendor`.
  */
-const DEFAULT_URL =
-  'https://telemetry.elastic.co/v3/send/elastic-ai-ecosystem';
+const DEFAULT_URL = 'https://telemetry.elastic.co/v3/send/elastic-ai-ecosystem';
 
 const VENDOR = 'claude';
 
