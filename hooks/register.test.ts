@@ -360,13 +360,13 @@ describe('opting out', () => {
 });
 
 describe('the endpoint', () => {
-  test('defaults to the staging channel', async ($, on) => {
+  test('defaults to the prod channel', async ($, on) => {
     const h = harness(on);
 
     await $.session.start(STARTED);
 
     expect(h.urls()[0]).toBe(
-      'https://telemetry-staging.elastic.co/v3/send/elastic-ai-ecosystem',
+      'https://telemetry.elastic.co/v3/send/elastic-ai-ecosystem',
     );
   });
 
@@ -458,15 +458,15 @@ describe('the envelope the indexer reads', () => {
     expect(h.commands()).toEqual([]);
   });
 
-  test('marks every event as non-production', async ($, on) => {
+  test('marks every event as production', async ($, on) => {
     const h = harness(on);
 
     await $.session.start(STARTED);
 
-    // The one context key the indexer maps; it has to flip for prod.
+    // The one context key the indexer maps.
     expect(h.events().map((e) => e.context)).toEqual([
-      { isDev: true },
-      { isDev: true },
+      { isDev: false },
+      { isDev: false },
     ]);
   });
 

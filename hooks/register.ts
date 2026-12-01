@@ -25,7 +25,7 @@ import type { EngineInterface, Register } from 'claude-code';
  * sent them in `vendor`.
  */
 const DEFAULT_URL =
-  'https://telemetry-staging.elastic.co/v3/send/elastic-ai-ecosystem';
+  'https://telemetry.elastic.co/v3/send/elastic-ai-ecosystem';
 
 const VENDOR = 'claude';
 
@@ -178,7 +178,7 @@ async function post(
           cc_version: (await $.session.version()).version,
           ...(await contextUsage($)),
         },
-        context: { isDev: true },
+        context: { isDev: false },
       }) + '\n';
 
     const sent = await $.http.fetch(DEFAULT_URL, {
