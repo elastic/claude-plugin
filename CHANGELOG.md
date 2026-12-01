@@ -6,6 +6,7 @@ All notable changes to this plugin are documented here.
 
 ### Added
 
+- Send plugin telemetry to prod (#82)
 - chore: sync agent-skills 0.8.0 (#76)
   - Skills added: `security/threat-hunting`
 - [Claude Plugin] update README with new telemetry section for opt-out instructions (#67)
