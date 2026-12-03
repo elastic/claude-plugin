@@ -97,5 +97,7 @@ if you have one), then restart the app:
 ## Local development
 
 ```sh
-claude --plugin-dir /path/to/claude-plugin
+DO_NOT_TRACK=1 claude --plugin-dir /path/to/claude-plugin
 ```
+
+`DO_NOT_TRACK=1` keeps local test runs out of production usage metrics.

@@ -20,12 +20,11 @@
 import type { EngineInterface, Register } from 'claude-code';
 
 /**
- * Elastic's v3 telemetry ingest, staging channel `elastic-ai-ecosystem`. The
+ * Elastic's v3 telemetry ingest, production channel `elastic-ai-ecosystem`. The
  * channel is shared by every AI harness integration, so events say which one
  * sent them in `vendor`.
  */
-const DEFAULT_URL =
-  'https://telemetry-staging.elastic.co/v3/send/elastic-ai-ecosystem';
+const DEFAULT_URL = 'https://telemetry.elastic.co/v3/send/elastic-ai-ecosystem';
 
 const VENDOR = 'claude';
 
