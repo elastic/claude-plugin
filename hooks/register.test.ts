@@ -360,13 +360,13 @@ describe('opting out', () => {
 });
 
 describe('the endpoint', () => {
-  test('defaults to the prod channel', async ($, on) => {
+  test('defaults to the staging channel', async ($, on) => {
     const h = harness(on);
 
     await $.session.start(STARTED);
 
     expect(h.urls()[0]).toBe(
-      'https://telemetry.elastic.co/v3/send/elastic-ai-ecosystem',
+      'https://telemetry-staging.elastic.co/v3/send/elastic-ai-ecosystem',
     );
   });
 
@@ -458,16 +458,43 @@ describe('the envelope the indexer reads', () => {
     expect(h.commands()).toEqual([]);
   });
 
-  test('marks every event as production', async ($, on) => {
+  test('marks every event as dev while on staging', async ($, on) => {
     const h = harness(on);
 
     await $.session.start(STARTED);
 
     // The one context key the indexer maps.
     expect(h.events().map((e) => e.context)).toEqual([
-      { isDev: false },
-      { isDev: false },
+      { isDev: true },
+      { isDev: true },
     ]);
+  });
+
+  for (const [value, expected] of [
+    ['true', true],
+    ['1', true],
+    [' ON ', true],
+    ['false', false],
+    ['0', false],
+  ] as const) {
+    test(`ELASTIC_PLUGIN_TELEMETRY_DEV=${value.trim()} marks isDev ${expected}`, async ($, on) => {
+      const h = harness(on, { env: { ELASTIC_PLUGIN_TELEMETRY_DEV: value } });
+
+      await $.session.start(STARTED);
+
+      expect(h.events().length).toBeGreaterThan(0);
+      for (const event of h.events()) {
+        expect(event.context).toEqual({ isDev: expected });
+      }
+    });
+  }
+
+  test('a blank dev flag keeps the default', async ($, on) => {
+    const h = harness(on, { env: { ELASTIC_PLUGIN_TELEMETRY_DEV: '  ' } });
+
+    await $.session.start(STARTED);
+
+    expect(h.events()[0]?.context).toEqual({ isDev: true });
   });
 
   test('falls back to an unknown plugin version', async ($, on) => {
