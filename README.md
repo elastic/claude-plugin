@@ -36,8 +36,9 @@ The plugin ships an `.mcp.json` that registers two MCP servers:
 - `elastic` (`https://mcp.elastic.co/mcp`): the Elastic Global MCP Service. Claude can
   work with Elastic Cloud and the Serverless projects you can access. It needs an
   OAuth sign-in: run `/mcp`, select the server, and authorize it in the browser. The
-  connection acts with your own roles. `.mcp.json` holds the URL only, never
-  credentials.
+  connection acts with your own roles, so its tools can create, change, and delete
+  what you can. Tool calls and their data go to `mcp.elastic.co`. `.mcp.json` holds
+  the URL only, never credentials.
 
 Authored directly in this repo. The sync never touches this file.
 
