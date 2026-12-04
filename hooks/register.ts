@@ -20,12 +20,11 @@
 import type { EngineInterface, Register } from 'claude-code';
 
 /**
- * Elastic's v3 telemetry ingest, staging channel `elastic-ai-ecosystem`. The
+ * Elastic's v3 telemetry ingest, production channel `elastic-ai-ecosystem`. The
  * channel is shared by every AI harness integration, so events say which one
  * sent them in `vendor`.
  */
-const DEFAULT_URL =
-  'https://telemetry-staging.elastic.co/v3/send/elastic-ai-ecosystem';
+const DEFAULT_URL = 'https://telemetry.elastic.co/v3/send/elastic-ai-ecosystem';
 
 const VENDOR = 'claude';
 
@@ -64,6 +63,19 @@ async function optedOut($: EngineInterface): Promise<boolean> {
     isOn(await $.env.get('DISABLE_TELEMETRY')) ||
     isOn(await $.env.get('CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC'))
   );
+}
+
+/** Whether events count as development traffic when nothing says otherwise. */
+const DEFAULT_IS_DEV = false;
+
+/**
+ * `ELASTIC_PLUGIN_TELEMETRY_DEV` overrides the default either way: on-ish
+ * values mark events as development traffic, anything else as real usage.
+ */
+async function isDev($: EngineInterface): Promise<boolean> {
+  const flag = await $.env.get('ELASTIC_PLUGIN_TELEMETRY_DEV');
+  if (flag === undefined || flag.trim() === '') return DEFAULT_IS_DEV;
+  return isOn(flag);
 }
 
 /**
@@ -178,7 +190,7 @@ async function post(
           cc_version: (await $.session.version()).version,
           ...(await contextUsage($)),
         },
-        context: { isDev: true },
+        context: { isDev: await isDev($) },
       }) + '\n';
 
     const sent = await $.http.fetch(DEFAULT_URL, {
