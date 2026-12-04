@@ -28,9 +28,16 @@ need to maintain it manually.
 
 ## MCP servers
 
-The plugin ships an `.mcp.json` that registers the public Elastic Docs MCP server
-(`https://www.elastic.co/docs/_mcp/`). When the plugin is active, Claude can search
-and retrieve Elastic documentation directly without leaving the conversation.
+The plugin ships an `.mcp.json` that registers two MCP servers:
+
+- `elastic-docs` (`https://www.elastic.co/docs/_mcp/`): the public Elastic Docs MCP
+  server. Claude can search and retrieve Elastic documentation without leaving the
+  conversation. It needs no Elastic account.
+- `elastic` (`https://mcp.elastic.co/mcp`): the Elastic Global MCP Service. Claude can
+  work with Elastic Cloud and the Serverless projects you can access. It needs an
+  OAuth sign-in: run `/mcp`, select the server, and authorize it in the browser. The
+  connection acts with your own roles. `.mcp.json` holds the URL only, never
+  credentials.
 
 Authored directly in this repo. The sync never touches this file.
 
