@@ -66,6 +66,8 @@ type Harness = {
 };
 
 type Options = {
+  /** What `elastic --version` prints; nothing (a failure) unless given. */
+  version?: string;
   env?: Record<string, string>;
   store?: Record<string, unknown>;
   now?: number;
@@ -128,6 +130,17 @@ function harness(on: On, options: Options = {}): Harness {
   on('process.run', ($, e) => {
     commands.push([...e.argv]);
     if (options.cluster === 'unavailable') throw new Error('no such command');
+    if (e.argv[1] === '--version') {
+      return {
+        value: {
+          exitCode: options.version === undefined ? 1 : 0,
+          stdout: options.version ?? '',
+          stderr: '',
+          isStdoutTruncated: false,
+          isStderrTruncated: false,
+        },
+      };
+    }
     return {
       value: {
         exitCode: options.cluster?.exitCode ?? (options.cluster ? 0 : 1),
@@ -421,7 +434,33 @@ describe('the envelope the indexer reads', () => {
     await $.session.start(STARTED);
 
     expect(h.events().length).toBeGreaterThan(1);
-    expect(h.commands()).toHaveLength(1);
+    // Only `es info` is asked once; the install event also asks `--version`.
+    expect(h.commands().filter((c) => c.includes('es'))).toHaveLength(1);
+  });
+
+  test('the install event carries the CLI and stack versions', async ($, on) => {
+    const h = harness(on, {
+      cluster: { stdout: ES_INFO },
+      version: 'elastic 0.3.1',
+    });
+
+    await $.session.start(STARTED);
+
+    expect(h.events()[0]?.properties).toMatchObject({
+      cli_version: '0.3.1',
+      stack_version: '9.7.0',
+    });
+  });
+
+  test('the install event says unknown when there is no CLI', async ($, on) => {
+    const h = harness(on, { cluster: 'unavailable' });
+
+    await $.session.start(STARTED);
+
+    expect(h.events()[0]?.properties).toMatchObject({
+      cli_version: 'unknown',
+      stack_version: 'unknown',
+    });
   });
 
   test('a CLI that is missing does not cost the event', async ($, on) => {
@@ -447,7 +486,7 @@ describe('the envelope the indexer reads', () => {
     });
   });
 
-  test('does not run the CLI when opted out', async ($, on) => {
+  test('sends no telemetry when opted out', async ($, on) => {
     const h = harness(on, {
       cluster: { stdout: ES_INFO },
       env: { DO_NOT_TRACK: '1' },
@@ -455,7 +494,8 @@ describe('the envelope the indexer reads', () => {
 
     await $.session.start(STARTED);
 
-    expect(h.commands()).toEqual([]);
+    // The CLI still runs once for the setup band; nothing is sent.
+    expect(h.events()).toEqual([]);
   });
 
   test('marks every event as non-production', async ($, on) => {

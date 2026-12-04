@@ -20,6 +20,7 @@
     "search",
     "ingest"
   ],
+  "types": "./types/index.d.ts",
   "icon": "./logo-elastic-glyph-color.svg",
   "privacyPolicyUrl": "https://www.elastic.co/trust/privacy",
   "supportUrl": "https://support.elastic.co",
