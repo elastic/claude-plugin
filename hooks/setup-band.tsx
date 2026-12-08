@@ -71,6 +71,17 @@ export async function renderSetupBand($: Args[0], e: Args[1], next: Args[2]) {
   const { Input } = elements;
   const step = await read($, cliStep);
 
+  const exitButton = (
+    <Button
+      key="exit"
+      label="Exit"
+      onPress={async () => {
+        await update($, cliStep, () => 'intro');
+        await update($, cliStatus, () => 'dismissed');
+      }}
+    />
+  );
+
   if (step === 'installing') {
     return (
       <Box>
@@ -102,6 +113,7 @@ export async function renderSetupBand($: Args[0], e: Args[1], next: Args[2]) {
             await update($, cliStep, () => 'name');
           }}
         />
+        {exitButton}
       </Box>
     );
   }
@@ -119,6 +131,7 @@ export async function renderSetupBand($: Args[0], e: Args[1], next: Args[2]) {
             await update($, cliStep, () => 'url');
           }}
         />
+        {exitButton}
       </Box>
     );
   }
@@ -137,6 +150,7 @@ export async function renderSetupBand($: Args[0], e: Args[1], next: Args[2]) {
             await update($, cliStep, () => 'key');
           }}
         />
+        {exitButton}
       </Box>
     );
   }
@@ -163,6 +177,7 @@ export async function renderSetupBand($: Args[0], e: Args[1], next: Args[2]) {
           }
         }}
       />
+      {exitButton}
     </Box>
   );
 }
