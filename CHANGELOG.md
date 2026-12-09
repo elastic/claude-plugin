@@ -6,6 +6,7 @@ All notable changes to this plugin are documented here.
 
 ### Added
 
+- [Telemetry] Add cli version to telemetry events (#94)
 - chore: sync agent-skills 0.8.0 (#76)
   - Skills added: `security/threat-hunting`
 - [Claude Plugin] update README with new telemetry section for opt-out instructions (#67)
