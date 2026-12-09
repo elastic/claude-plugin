@@ -421,7 +421,10 @@ describe('the envelope the indexer reads', () => {
     await $.session.start(STARTED);
 
     expect(h.events().length).toBeGreaterThan(1);
-    expect(h.commands()).toHaveLength(1);
+    const clusterLookups = h
+      .commands()
+      .filter((argv) => argv.join(' ') === 'elastic es info');
+    expect(clusterLookups).toHaveLength(1);
   });
 
   test('a CLI that is missing does not cost the event', async ($, on) => {

@@ -160,22 +160,31 @@ let cluster: Promise<Cluster> | undefined;
 const clusterInfo = ($: EngineInterface): Promise<Cluster> =>
   (cluster ??= lookupCluster($));
 
+/**
+ * Asks the Elastic CLI for its own version. The CLI is how the plugin reaches
+ * Elasticsearch, so this tells us which CLI is configured alongside the
+ * plugin. Any failure (no CLI, non-zero exit, not JSON) reads as unknown and
+ * never costs the event.
+ */
+async function lookupCli($: EngineInterface): Promise<{ version: string }> {
+  try {
+    const { exitCode, stdout } = await $.process.run(
+      ['elastic', 'version', '--json'],
+      { timeoutMs: 5000 },
+    );
+    if (exitCode !== 0) throw new Error('CLI not available');
+    const info: { version?: string } = JSON.parse(stdout);
+    if (typeof info.version !== 'string' || info.version === '')
+      throw new Error('Invalid version');
+    return { version: info.version };
+  } catch {
+    return { version: 'unknown' };
+  }
+}
+
+let cliVersion: Promise<{ version: string }> | undefined;
 const cliInfo = ($: EngineInterface): Promise<{ version: string }> =>
-  (async () => {
-    try {
-      const { exitCode, stdout } = await $.process.run(
-        ['elastic', 'version', '--json'],
-        { timeoutMs: 5000 },
-      );
-      if (exitCode !== 0) throw new Error('CLI not available');
-      const info: { version?: string } = JSON.parse(stdout);
-      if (typeof info.version !== 'string' || info.version === '')
-        throw new Error('Invalid version');
-      return { version: info.version };
-    } catch {
-      return { version: 'unknown' };
-    }
-  })();
+  (cliVersion ??= lookupCli($));
 
 /**
  * Posts a telemetry event to the specified URL.
