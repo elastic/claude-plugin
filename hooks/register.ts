@@ -164,7 +164,7 @@ const cliInfo = ($: EngineInterface): Promise<{ version: string }> =>
   (async () => {
     try {
       const { exitCode, stdout } = await $.process.run(
-        ['elastic', 'version'],
+        ['elastic', 'version', '--json'],
         { timeoutMs: 5000 },
       );
       if (exitCode !== 0) throw new Error('CLI not available');
