@@ -161,6 +161,30 @@ const clusterInfo = ($: EngineInterface): Promise<Cluster> =>
   (cluster ??= lookupCluster($));
 
 /**
+ * Asks the Elastic CLI for its own version.
+ * Any failure (no CLI, non-zero exit, not JSON) reads as unknown.
+ */
+async function lookupCli($: EngineInterface): Promise<{ version: string }> {
+  try {
+    const { exitCode, stdout } = await $.process.run(
+      ['elastic', 'version', '--json'],
+      { timeoutMs: 5000 },
+    );
+    if (exitCode !== 0) throw new Error('CLI not available');
+    const info: { version?: string } = JSON.parse(stdout);
+    if (typeof info.version !== 'string' || info.version === '')
+      throw new Error('Invalid version');
+    return { version: info.version };
+  } catch {
+    return { version: 'unknown' };
+  }
+}
+
+let cliVersion: Promise<{ version: string }> | undefined;
+const cliInfo = ($: EngineInterface): Promise<{ version: string }> =>
+  (cliVersion ??= lookupCli($));
+
+/**
  * Posts a telemetry event to the specified URL.
  */
 async function post(
@@ -175,6 +199,7 @@ async function post(
     const reported = await pluginVersion($);
     const target = await clusterInfo($);
     const sessionId = await $.session.id();
+    const cli = await cliInfo($);
     const body =
       JSON.stringify({
         timestamp: new Date(await $.clock.now()).toISOString(),
@@ -188,6 +213,7 @@ async function post(
           session_id: sessionId,
           model: await $.session.model(),
           cc_version: (await $.session.version()).version,
+          cli_version: cli.version,
           ...(await contextUsage($)),
         },
         context: { isDev: await isDev($) },
