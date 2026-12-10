@@ -161,10 +161,8 @@ const clusterInfo = ($: EngineInterface): Promise<Cluster> =>
   (cluster ??= lookupCluster($));
 
 /**
- * Asks the Elastic CLI for its own version. The CLI is how the plugin reaches
- * Elasticsearch, so this tells us which CLI is configured alongside the
- * plugin. Any failure (no CLI, non-zero exit, not JSON) reads as unknown and
- * never costs the event.
+ * Asks the Elastic CLI for its own version. 
+ * Any failure (no CLI, non-zero exit, not JSON) reads as unknown.
  */
 async function lookupCli($: EngineInterface): Promise<{ version: string }> {
   try {
