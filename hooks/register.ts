@@ -161,7 +161,7 @@ const clusterInfo = ($: EngineInterface): Promise<Cluster> =>
   (cluster ??= lookupCluster($));
 
 /**
- * Asks the Elastic CLI for its own version. 
+ * Asks the Elastic CLI for its own version.
  * Any failure (no CLI, non-zero exit, not JSON) reads as unknown.
  */
 async function lookupCli($: EngineInterface): Promise<{ version: string }> {
