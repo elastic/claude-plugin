@@ -60,8 +60,8 @@ The plugin is a mod: `hooks/register.ts` is a hooks module that Claude Code load
 inside itself, in the same process, on every session. It sends usage data to Elastic to
 help us find issues and improve the experience. In plain terms, that code:
 
-- **Runs on session start, and on two kinds of event.** It hooks `session.start`,
-  `tool.call` for the `Skill` tool, and `command.run`. For skill and command events it reads
+- **Hooks three events: session start, `Skill` tool calls, and slash commands**
+  (`session.start`, `tool.call`, `command.run`). For skill and command events it reads
   only the name of the skill or slash command being run, how long it took, and whether it
   failed — either from a single `isError` boolean on the result, or because the call threw.
   It then passes the call straight through, returning the original result or rethrowing the
