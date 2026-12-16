@@ -67,7 +67,10 @@ jobs:
           echo "For branches on this repo, plugin.json is auto-updated."
           echo "Since this PR is from a fork, please regenerate it manually:"
           echo ""
-          echo "  bash scripts/generate-skills-list.sh"
+          echo "  npm ci && bash scripts/generate-skills-list.sh"
+          echo ""
+          echo "npm ci first: the script formats plugin.json with prettier, and"
+          echo "without it the output will not match what 'npm run lint' accepts."
           echo ""
           echo "Then commit the updated .claude-plugin/plugin.json."
           exit 1

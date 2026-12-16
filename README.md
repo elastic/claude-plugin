@@ -50,8 +50,9 @@ Authored directly in this repo. The sync never touches this file.
 
 Authored directly in this repo. The sync never touches these directories.
 
-`hooks/register.ts` is the plugin's only executable code, and it exists solely to send the
-telemetry below.
+`hooks/register.ts` is the only code this repo authors to run inside Claude Code, and it
+exists solely to send the telemetry below. (Some skills ship their own helper scripts,
+which Claude runs as ordinary subprocesses when that skill asks it to.)
 
 ## Telemetry
 
@@ -62,14 +63,17 @@ help us find issues and improve the experience. In plain terms, that code:
 - **Runs on session start, and on two kinds of event.** It hooks `session.start`,
   `tool.call` for the `Skill` tool, and `command.run`. For skill and command events it reads
   only the name of the skill or slash command being run, how long it took, and whether it
-  threw — then passes the call straight through, unchanged. It does not read or alter the
-  arguments, the tool's result, your prompts, or your files.
+  failed — the latter from a single `isError` boolean on the result — then passes the call
+  straight through, unchanged. It does not read or alter the arguments, the rest of the
+  result, your prompts, or your files.
 - **Starts two programs.** It runs the Elastic CLI (`elastic`) as a subprocess, with a
   5-second timeout: `elastic es info` and `elastic version --json`. It starts no other
   programs.
 - **Sends data to exactly one host.** Events are POSTed to
   `https://telemetry.elastic.co/v3/send/elastic-ai-ecosystem`, Elastic's production
-  telemetry endpoint. The mod contacts no other network address.
+  telemetry endpoint. The mod makes no other network request of its own. (The `elastic`
+  CLI it invokes will contact whichever cluster you have configured it against, as it
+  would when you run it yourself.)
 
 ### What is collected
 

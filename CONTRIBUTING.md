@@ -79,7 +79,9 @@ If you find a bug in a skill, fix it upstream in `agent-skills-sandbox`.
 If you need to manually regenerate the `skills` array in `plugin.json`:
 
 ```sh
-bash scripts/generate-skills-list.sh
+npm ci && bash scripts/generate-skills-list.sh
 ```
 
-This requires `jq`. CI also runs this automatically when `skills/` changes.
+This requires `jq`. Install dependencies first: the script formats `plugin.json` with
+prettier after rewriting it, and without prettier the result will not match what
+`npm run lint` accepts. CI also runs this automatically when `skills/` changes.
