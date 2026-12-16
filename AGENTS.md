@@ -34,7 +34,7 @@ Raise those against the manifest or the repo tooling, not against skill content.
 
 - `.claude-plugin/plugin.json` — plugin manifest. The `skills` array is auto-generated; all other fields are hand-maintained.
 - `skills/<domain>/<skill-name>/SKILL.md` — skill definitions, organized by domain (cloud, elasticsearch, kibana, observability, security). Some skills also have `references/`, `scripts/`, and `assets/` subdirectories.
-- `scripts/generate-skills-list.sh` — regenerates the `skills` array in `plugin.json` by scanning for `SKILL.md` files. Requires `jq`.
+- `scripts/generate-skills-list.sh` — regenerates the `skills` array in `plugin.json` by scanning for `SKILL.md` files. Requires `jq`. It then reformats the file with prettier, because `jq` reprints it in a style `npm run lint` rejects; without that step the generator and lint revert each other. Prettier is optional — the script warns and carries on when it is missing.
 - `CHANGELOG.md` — keep-a-changelog format with an `[Unreleased]` section. CI auto-generates entries on PRs, so manual edits are rarely needed.
 
 ## Commands
