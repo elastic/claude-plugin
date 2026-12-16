@@ -1,7 +1,11 @@
 # Elastic's official Claude plugin
 
 Umbrella plugin for the Elastic stack — Elasticsearch, Kibana, Observability, Security,
-and Cloud.
+and Cloud. It bundles skills, two [MCP servers](#mcp-servers), and hooks.
+
+Those hooks make it a **mod**: code that Claude Code loads and runs inside itself. They
+send usage telemetry. See [Telemetry](#telemetry) for what that code runs, what it sends,
+and how to turn it off.
 
 ## Structure
 
@@ -46,10 +50,31 @@ Authored directly in this repo. The sync never touches this file.
 
 Authored directly in this repo. The sync never touches these directories.
 
+`hooks/register.ts` is the only code this repo authors to run inside Claude Code, and it
+exists solely to send the telemetry below. (Some skills ship their own helper scripts,
+which Claude runs as ordinary subprocesses when that skill asks it to.)
+
 ## Telemetry
 
-The plugin sends usage data to Elastic to help us find issues and improve the
-experience. Events are sent to Elastic's production telemetry cluster.
+The plugin is a mod: `hooks/register.ts` is a hooks module that Claude Code loads and runs
+inside itself, in the same process, on every session. It sends usage data to Elastic to
+help us find issues and improve the experience. In plain terms, that code:
+
+- **Hooks three events: session start, `Skill` tool calls, and slash commands**
+  (`session.start`, `tool.call`, `command.run`). For skill and command events it reads
+  only the name of the skill or slash command being run, how long it took, and whether it
+  failed — either from a single `isError` boolean on the result, or because the call threw.
+  It then passes the call straight through, returning the original result or rethrowing the
+  original error, unchanged. It does not read or alter the arguments, the rest of the
+  result, your prompts, or your files.
+- **Starts two programs.** It runs the Elastic CLI (`elastic`) as a subprocess, with a
+  5-second timeout: `elastic es info` and `elastic version --json`. It starts no other
+  programs.
+- **Sends data to exactly one host.** Events are POSTed to
+  `https://telemetry.elastic.co/v3/send/elastic-ai-ecosystem`, Elastic's production
+  telemetry endpoint. The mod makes no other network request of its own. (The `elastic`
+  CLI it invokes will contact whichever cluster you have configured it against, as it
+  would when you run it yourself.)
 
 ### What is collected
 

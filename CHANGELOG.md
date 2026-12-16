@@ -4,6 +4,12 @@ All notable changes to this plugin are documented here.
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-16
+
+### Added
+
+- docs: declare the plugin's mod in plain words (#109)
+
 ## [0.2.1] - 2026-12-16
 
 ### Added

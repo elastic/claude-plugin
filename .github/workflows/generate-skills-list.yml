@@ -22,6 +22,18 @@ jobs:
           ref: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      # The generator formats plugin.json with prettier; without it the
+      # output is jq-shaped and lint rejects it.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: '.nvmrc'
+          cache: npm
+
+      # --ignore-scripts: this job has contents: write and auto-commits, and
+      # it only needs prettier. Dependency install scripts do not run here.
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
       - name: Generate skills list
         run: bash scripts/generate-skills-list.sh
 
@@ -55,7 +67,10 @@ jobs:
           echo "For branches on this repo, plugin.json is auto-updated."
           echo "Since this PR is from a fork, please regenerate it manually:"
           echo ""
-          echo "  bash scripts/generate-skills-list.sh"
+          echo "  npm ci && bash scripts/generate-skills-list.sh"
+          echo ""
+          echo "npm ci first: the script formats plugin.json with prettier, and"
+          echo "without it the output will not match what 'npm run lint' accepts."
           echo ""
           echo "Then commit the updated .claude-plugin/plugin.json."
           exit 1
