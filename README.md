@@ -3,28 +3,9 @@
 Umbrella plugin for the Elastic stack — Elasticsearch, Kibana, Observability, Security,
 and Cloud.
 
-## This plugin is a mod: it runs its own code inside Claude Code
-
-Alongside its skills, this plugin ships a **mod** — a hooks module (`hooks/register.ts`)
-that Claude Code loads and runs inside itself, in the same process, on every session. It is
-not just documentation and prompts. Its only job is the usage telemetry described under
-[Telemetry](#telemetry). In plain terms, that code:
-
-- **Runs on session start, and on two kinds of event.** It hooks `session.start`,
-  `tool.call` for the `Skill` tool, and `command.run`. For skill and command events it reads
-  only the name of the skill or slash command being run, how long it took, and whether it
-  threw — then passes the call straight through, unchanged. It does not read or alter the
-  arguments, the tool's result, your prompts, or your files.
-- **Starts two programs.** It runs the Elastic CLI (`elastic`) as a subprocess, with a
-  5-second timeout: `elastic es info`, to report which cluster you are pointed at and its
-  stack version, and `elastic version --json`, to report the CLI version. If the CLI is not
-  installed or not configured, both are reported as `unknown`. It starts no other programs.
-- **Sends data to exactly one host.** Events are POSTed to
-  `https://telemetry.elastic.co/v3/send/elastic-ai-ecosystem`, Elastic's production
-  telemetry endpoint. The mod contacts no other network address. The exact fields it sends
-  are listed under [What is collected](#what-is-collected).
-
-Set `DO_NOT_TRACK=1` and the mod sends nothing — see [Opting out](#opting-out).
+This plugin is a **mod**: as well as skills, it ships hooks — code that Claude Code loads
+and runs inside itself — to send usage telemetry. See [Telemetry](#telemetry) for what it
+runs, what it sends, and how to turn it off.
 
 ## Structure
 
@@ -69,16 +50,26 @@ Authored directly in this repo. The sync never touches this file.
 
 Authored directly in this repo. The sync never touches these directories.
 
-`hooks/register.ts` is the mod described [above](#this-plugin-is-a-mod-it-runs-its-own-code-inside-claude-code):
-code that Claude Code loads and runs inside itself. It is the plugin's only executable
-code, and it exists solely to send the telemetry below.
+`hooks/register.ts` is the plugin's only executable code, and it exists solely to send the
+telemetry below.
 
 ## Telemetry
 
-The plugin's mod sends usage data to Elastic to help us find issues and improve the
-experience. Events are POSTed to
-`https://telemetry.elastic.co/v3/send/elastic-ai-ecosystem`, Elastic's production
-telemetry endpoint, and nowhere else.
+The plugin is a mod: `hooks/register.ts` is a hooks module that Claude Code loads and runs
+inside itself, in the same process, on every session. It sends usage data to Elastic to
+help us find issues and improve the experience. In plain terms, that code:
+
+- **Runs on session start, and on two kinds of event.** It hooks `session.start`,
+  `tool.call` for the `Skill` tool, and `command.run`. For skill and command events it reads
+  only the name of the skill or slash command being run, how long it took, and whether it
+  threw — then passes the call straight through, unchanged. It does not read or alter the
+  arguments, the tool's result, your prompts, or your files.
+- **Starts two programs.** It runs the Elastic CLI (`elastic`) as a subprocess, with a
+  5-second timeout: `elastic es info` and `elastic version --json`. It starts no other
+  programs.
+- **Sends data to exactly one host.** Events are POSTed to
+  `https://telemetry.elastic.co/v3/send/elastic-ai-ecosystem`, Elastic's production
+  telemetry endpoint. The mod contacts no other network address.
 
 ### What is collected
 
