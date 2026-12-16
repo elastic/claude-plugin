@@ -12,7 +12,8 @@ Skills are authored in `elastic/agent-skills-sandbox`, promoted to
 `elastic/agent-skills`, and synced into this repository by automation. This repo
 only redistributes them. A fix applied here is overwritten by the next sync, so
 a finding against skill content cannot be acted on in this PR — it has to be
-filed against `elastic/agent-skills`.
+filed upstream against `elastic/agent-skills-sandbox`, where skills are
+authored.
 
 This holds however the change looks. Sync PRs are large and touch many skill
 files, and their content is often prose, examples, CLI invocations, or API

@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Guidance for AI agents — coding agents and PR reviewers alike — working in this
-repository. `CLAUDE.md` is a symlink to this file.
+repository. `.claude/CLAUDE.md` is a symlink to this file.
 
 ## What this repo is
 
