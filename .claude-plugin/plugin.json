@@ -55,7 +55,6 @@
     "./skills/security/alert-triage",
     "./skills/security/case-management",
     "./skills/security/detection-rule-management",
-    "./skills/security/generate-security-sample-data",
     "./skills/security/ml-integrations",
     "./skills/security/threat-hunting"
   ]
