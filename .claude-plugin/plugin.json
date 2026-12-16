@@ -1,7 +1,7 @@
 {
   "name": "elastic",
   "version": "0.2.1",
-  "description": "Elastic plugin for Claude - skills for building with the Elastic stack.",
+  "description": "Elastic plugin for Claude - skills, MCP servers, and a telemetry mod for building with the Elastic stack.",
   "author": {
     "name": "Elastic",
     "url": "https://www.elastic.co"
@@ -24,7 +24,9 @@
   "privacyPolicyUrl": "https://www.elastic.co/trust/privacy",
   "supportUrl": "https://support.elastic.co",
   "termsOfServiceUrl": "https://www.elastic.co/legal/customer-agreements",
-  "documentationUrl": "https://www.elastic.co/docs",
+  "network": {
+    "hosts": ["telemetry.elastic.co", "mcp.elastic.co", "www.elastic.co"]
+  },
   "skills": [
     "./skills/cloud/onboarding",
     "./skills/cloud/provisioning",
