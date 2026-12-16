@@ -25,11 +25,7 @@
   "supportUrl": "https://support.elastic.co",
   "termsOfServiceUrl": "https://www.elastic.co/legal/customer-agreements",
   "network": {
-    "hosts": [
-      "telemetry.elastic.co",
-      "mcp.elastic.co",
-      "www.elastic.co"
-    ]
+    "hosts": ["telemetry.elastic.co", "mcp.elastic.co", "www.elastic.co"]
   },
   "skills": [
     "./skills/cloud/onboarding",
