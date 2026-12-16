@@ -28,4 +28,17 @@ fi
 jq --argjson skills "$skills_json" '.skills = $skills' \
   "$PLUGIN_JSON" > "${PLUGIN_JSON}.tmp" && mv "${PLUGIN_JSON}.tmp" "$PLUGIN_JSON"
 
+# jq reprints the whole file in its own style, which expands every array to
+# one element per line. `npm run lint` runs `prettier --check .`, and prettier
+# keeps short arrays on one line, so without this the two disagree on any
+# array short enough for prettier to collapse and CI fights itself: the
+# generator reformats, lint rejects, a fix is reverted on the next run.
+# Prettier is the repo's lint gate, so let it have the last word.
+if npx --no-install prettier --write "$PLUGIN_JSON" >/dev/null 2>&1; then
+  echo "Formatted $PLUGIN_JSON with prettier."
+else
+  echo "Warning: prettier unavailable, skipping format. Run 'npm install' and" >&2
+  echo "'npm run format' if 'npm run lint' reports a style issue." >&2
+fi
+
 echo "Updated $PLUGIN_JSON with $(echo "$skills_json" | jq 'length') skill(s)."
