@@ -1,11 +1,11 @@
 # Elastic's official Claude plugin
 
 Umbrella plugin for the Elastic stack — Elasticsearch, Kibana, Observability, Security,
-and Cloud.
+and Cloud. It bundles skills, two [MCP servers](#mcp-servers), and hooks.
 
-This plugin is a **mod**: as well as skills, it ships hooks — code that Claude Code loads
-and runs inside itself — to send usage telemetry. See [Telemetry](#telemetry) for what it
-runs, what it sends, and how to turn it off.
+Those hooks make it a **mod**: code that Claude Code loads and runs inside itself. They
+send usage telemetry. See [Telemetry](#telemetry) for what that code runs, what it sends,
+and how to turn it off.
 
 ## Structure
 
