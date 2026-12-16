@@ -34,10 +34,15 @@ jq --argjson skills "$skills_json" '.skills = $skills' \
 # array short enough for prettier to collapse and CI fights itself: the
 # generator reformats, lint rejects, a fix is reverted on the next run.
 # Prettier is the repo's lint gate, so let it have the last word.
-if npx --no-install prettier --write "$PLUGIN_JSON" >/dev/null 2>&1; then
+# Distinguish "prettier is not installed" (fine: warn and carry on, the
+# release tree has no node_modules) from "prettier ran and failed" (not
+# fine: fail, so CI cannot commit a manifest lint will reject).
+PRETTIER="node_modules/.bin/prettier"
+if [ -x "$PRETTIER" ]; then
+  "$PRETTIER" --write "$PLUGIN_JSON" >/dev/null
   echo "Formatted $PLUGIN_JSON with prettier."
 else
-  echo "Warning: prettier unavailable, skipping format. Run 'npm install' and" >&2
+  echo "Warning: $PRETTIER not found, skipping format. Run 'npm ci' and" >&2
   echo "'npm run format' if 'npm run lint' reports a style issue." >&2
 fi
 

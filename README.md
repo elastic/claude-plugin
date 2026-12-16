@@ -63,8 +63,9 @@ help us find issues and improve the experience. In plain terms, that code:
 - **Runs on session start, and on two kinds of event.** It hooks `session.start`,
   `tool.call` for the `Skill` tool, and `command.run`. For skill and command events it reads
   only the name of the skill or slash command being run, how long it took, and whether it
-  failed — the latter from a single `isError` boolean on the result — then passes the call
-  straight through, unchanged. It does not read or alter the arguments, the rest of the
+  failed — either from a single `isError` boolean on the result, or because the call threw.
+  It then passes the call straight through, returning the original result or rethrowing the
+  original error, unchanged. It does not read or alter the arguments, the rest of the
   result, your prompts, or your files.
 - **Starts two programs.** It runs the Elastic CLI (`elastic`) as a subprocess, with a
   5-second timeout: `elastic es info` and `elastic version --json`. It starts no other
