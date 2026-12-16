@@ -4,6 +4,8 @@ All notable changes to this plugin are documented here.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-16
+
 ### Added
 
 - [Claude Plugin] Fix hooks module line the plugin directory could not follow (#106)
