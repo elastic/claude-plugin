@@ -28,15 +28,9 @@ fi
 jq --argjson skills "$skills_json" '.skills = $skills' \
   "$PLUGIN_JSON" > "${PLUGIN_JSON}.tmp" && mv "${PLUGIN_JSON}.tmp" "$PLUGIN_JSON"
 
-# jq reprints the whole file in its own style, which expands every array to
-# one element per line. `npm run lint` runs `prettier --check .`, and prettier
-# keeps short arrays on one line, so without this the two disagree on any
-# array short enough for prettier to collapse and CI fights itself: the
-# generator reformats, lint rejects, a fix is reverted on the next run.
-# Prettier is the repo's lint gate, so let it have the last word.
-# Distinguish "prettier is not installed" (fine: warn and carry on, the
-# release tree has no node_modules) from "prettier ran and failed" (not
-# fine: fail, so CI cannot commit a manifest lint will reject).
+# Reformat with prettier, which lint enforces: jq reprints the file in its
+# own style and the two disagree. A missing prettier is fine (the release
+# tree has no node_modules); one that runs and fails is not.
 PRETTIER="node_modules/.bin/prettier"
 if [ -x "$PRETTIER" ]; then
   "$PRETTIER" --write "$PLUGIN_JSON" >/dev/null

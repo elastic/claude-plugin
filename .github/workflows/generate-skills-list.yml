@@ -22,10 +22,8 @@ jobs:
           ref: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      # The generator formats plugin.json with prettier, so that its output
-      # matches what `npm run lint` accepts. Without these two steps prettier
-      # is unavailable and the generator leaves jq's formatting, which lint
-      # then rejects.
+      # The generator formats plugin.json with prettier; without it the
+      # output is jq-shaped and lint rejects it.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: '.nvmrc'

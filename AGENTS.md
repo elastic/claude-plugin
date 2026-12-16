@@ -25,7 +25,7 @@ This holds however the change looks. Sync PRs are large and touch many skill fil
 
 The one exception is this repo's own integration contract with those files:
 
-- `.claude-plugin/plugin.json` must list exactly the skill directories present under `skills/`. A stale or missing entry is a real bug here; regenerate with `npm ci && bash scripts/generate-skills-list.sh` (prettier must be installed, or the output will not pass `npm run lint`).
+- `.claude-plugin/plugin.json` must list exactly the skill directories present under `skills/`. A stale or missing entry is a real bug here; regenerate with `npm ci && bash scripts/generate-skills-list.sh`.
 - The synced tree must still pass `claude plugin validate --strict .`, `npm run lint`, and `npm test`.
 
 Raise those against the manifest or the repo tooling, not against skill content.
