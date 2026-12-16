@@ -1,0 +1,9 @@
+version: 1
+paths:
+  exclude:
+    # Skills are authored in elastic/agent-skills-sandbox, promoted to
+    # elastic/agent-skills, and synced into this repo by automation. They are
+    # dependency content here, not source: a local fix is overwritten by the
+    # next sync, so review of skill content belongs upstream.
+    - 'skills/**'
+    - 'package-lock.json'
