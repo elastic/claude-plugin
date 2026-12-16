@@ -6,6 +6,8 @@ All notable changes to this plugin are documented here.
 
 ### Added
 
+- chore: sync agent-skills 0.9.0 (#102)
+  - Skills removed: `security/generate-security-sample-data`
 - [Telemetry] Add cli version to telemetry events (#94)
 - Update `plugin.json` with logo (#93)
 - chore: sync agent-skills 0.8.0 (#76)
