@@ -4,6 +4,21 @@ All notable changes to this plugin are documented here.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
+### Added
+
+- chore: sync agent-skills 0.9.0 (#102)
+  - Skills removed: `security/generate-security-sample-data`
+- [Telemetry] Add cli version to telemetry events (#94)
+- Update `plugin.json` with logo (#93)
+- chore: sync agent-skills 0.8.0 (#76)
+  - Skills added: `security/threat-hunting`
+- [Claude Plugin] update README with new telemetry section for opt-out instructions (#67)
+- Added anonymous product usage data collection to help us find issues and improve the plugin. Opt out with `DO_NOT_TRACK=1`, `DISABLE_TELEMETRY=1`, or `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1` (#58)
+- chore: sync agent-skills 0.7.0 (#61)
+  - Skills added: `kibana/kibana-cases`, `kibana/kibana-context-engine`, `observability/csp-investigation`, `security/alert-analysis`, `security/ml-integrations`
+
 ## [0.1.0] - 2026-09-29
 
 ### Added

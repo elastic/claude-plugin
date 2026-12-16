@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main, stable]
+    branches: [main]
   pull_request:
-    branches: [main, stable]
+    branches: [main]
   schedule:
     - cron: '0 6 * * *'
 
@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: '.nvmrc'
 
@@ -38,12 +38,17 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: '.nvmrc'
 
-      - name: Install Claude Code CLI
-        run: npm install -g @anthropic-ai/claude-code
+      - name: Install dependencies
+        run: npm ci
 
+      # Claude Code CLI is pinned in package.json devDependencies so validator
+      # changes arrive as reviewable Renovate PRs instead of breaking main.
       - name: Validate plugin
-        run: claude plugin validate --strict .
+        run: npx --no-install claude plugin validate --strict .
+
+      - name: Test hooks
+        run: npm run test:hooks

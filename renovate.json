@@ -6,7 +6,13 @@
   "automergeType": "pr",
   "packageRules": [
     {
-      "matchUpdateTypes": ["patch", "minor", "pin", "digest"],
+      "matchUpdateTypes": [
+        "patch",
+        "minor",
+        "pin",
+        "digest",
+        "lockFileMaintenance"
+      ],
       "addLabels": ["renovate-auto-approve"],
       "automerge": true
     },

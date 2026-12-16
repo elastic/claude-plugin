@@ -3,3 +3,6 @@ node_modules/
 package-lock.json
 CHANGELOG.md
 .superpowers/
+.claude/types/
+.claude-plugin/types/
+.claude/settings.local.json

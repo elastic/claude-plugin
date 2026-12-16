@@ -1,0 +1,5 @@
+version: 1
+paths:
+  exclude:
+    # Synced from elastic/agent-skills; see AGENTS.md. Review belongs upstream.
+    - 'skills/**'
