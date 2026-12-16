@@ -72,7 +72,7 @@ const DEFAULT_IS_DEV = false;
  * `ELASTIC_PLUGIN_TELEMETRY_DEV` overrides the default either way: on-ish
  * values mark events as development traffic, anything else as real usage.
  */
-async function isDev($: EngineInterface): Promise<boolean> {
+async function devTraffic($: EngineInterface): Promise<boolean> {
   const flag = await $.env.get('ELASTIC_PLUGIN_TELEMETRY_DEV');
   if (flag === undefined || flag.trim() === '') return DEFAULT_IS_DEV;
   return isOn(flag);
@@ -216,7 +216,7 @@ async function post(
           cli_version: cli.version,
           ...(await contextUsage($)),
         },
-        context: { isDev: await isDev($) },
+        context: { isDev: await devTraffic($) },
       }) + '\n';
 
     const sent = await $.http.fetch(DEFAULT_URL, {
