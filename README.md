@@ -75,6 +75,9 @@ If the Elastic CLI is configured, the plugin runs
 `elastic es info` once to send the cluster ID and stack version with each event.
 If it isn't configured, both are sent as `unknown`.
 
+The plugin also runs `elastic version --json` once to send the Elastic CLI version
+(`cli_version`) with each event. If the CLI isn't installed, it is sent as `unknown`.
+
 Prompts, code, file contents, and skill arguments are not collected.
 
 ### Opting out
