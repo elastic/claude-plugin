@@ -3,6 +3,10 @@
 Guidance for AI agents — coding agents and PR reviewers alike — working in this
 repository. `.claude/CLAUDE.md` is a symlink to this file.
 
+The skills, integration-contract and release sections below are duplicated in
+`.github/copilot-instructions.md`, because Copilot code review reads that file
+and not this one. Change them in both files together.
+
 ## What this repo is
 
 Elastic's official Claude Code plugin (`elastic/claude-plugin`). It bundles skills, hooks, and agents for the Elastic stack (Elasticsearch, Kibana, Observability, Security, Cloud) into a single `.claude-plugin/plugin.json` manifest consumed by `claude --plugin-dir`.

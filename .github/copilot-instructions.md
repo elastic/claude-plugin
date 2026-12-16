@@ -4,6 +4,10 @@ This repository is Elastic's official Claude Code plugin (`elastic/claude-plugin
 It bundles skills, hooks, and agents into a single `.claude-plugin/plugin.json`
 manifest. These instructions apply when reviewing pull requests.
 
+The skills, integration-contract and release sections below are duplicated from
+the root `AGENTS.md`, because Copilot code review reads this file and not that
+one. Change them in both files together.
+
 ## Do not review `skills/**`
 
 **`skills/**` is vendored dependency content. Do not raise findings about it.**
@@ -32,7 +36,7 @@ Raise those against the manifest or the repo tooling, not against skill content.
 
 ## What to review
 
-Findings should concern files this repo actually maintains:
+Findings should concern files this repo actually maintains, for example:
 
 - `hooks/**` — hook implementations and their tests (`hooks/*.test.ts`).
 - `scripts/**` — `generate-skills-list.sh`, `cut-release-branch.sh`.
@@ -43,6 +47,10 @@ Findings should concern files this repo actually maintains:
   the integration contract above.
 - `test/**` — repo tests. Note tests live in `test/`, not `tests/`: the plugin
   validator treats a top-level `tests/` directory as hooks test code.
+- `.mcp.json` — ships to customers on `stable` and sets which MCP endpoints the
+  plugin connects to. Treat a changed endpoint as security-relevant.
+- Root tooling config — `package.json`, `eslint.config.js`, `jest.config.ts`,
+  `tsconfig.json`, `renovate.json`.
 
 ## Review priorities
 
