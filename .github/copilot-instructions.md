@@ -37,8 +37,10 @@ Findings should concern files this repo actually maintains:
 - `hooks/**` — hook implementations and their tests (`hooks/*.test.ts`).
 - `scripts/**` — `generate-skills-list.sh`, `cut-release-branch.sh`.
 - `.github/workflows/**` — CI, changelog, and the release/backport/tag chain.
-- `.claude-plugin/plugin.json` — the manifest, excluding its auto-generated
-  `skills` array.
+- `.claude-plugin/plugin.json` — the manifest. The `skills` array is generated
+  by `scripts/generate-skills-list.sh`, so do not review its ordering or
+  formatting; do flag an entry that does not match the directories on disk, per
+  the integration contract above.
 - `test/**` — repo tests. Note tests live in `test/`, not `tests/`: the plugin
   validator treats a top-level `tests/` directory as hooks test code.
 
