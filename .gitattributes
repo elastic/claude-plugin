@@ -1,0 +1,3 @@
+# Synced from elastic/agent-skills; see AGENTS.md. Marking these generated
+# collapses them in GitHub diffs and excludes them from Libra review.
+skills/** linguist-generated=true
