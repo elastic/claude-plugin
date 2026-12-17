@@ -4,6 +4,10 @@ All notable changes to this plugin are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- chore: sync agent-skills 0.9.1 (#113)
+
 ## [0.2.2] - 2026-12-16
 
 ### Added
